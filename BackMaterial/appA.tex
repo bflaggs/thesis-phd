@@ -40,7 +40,7 @@ The analysis presented in this appendix only uses data from the prototype detect
 \begin{figure}
     \centering
     \includegraphics[trim={0cm 0cm 0cm 0cm},clip,width=1.0\textwidth]{appendix/A/EventRate.pdf}
-    \caption[Event rate of the prototype layered detectors.]{The event rate of air-showers detected by the prototype layered water-Cherenkov detectors deployed at the Pierre Auger Observatory from early 2014 to early 2023. The data are binned in three-month periods and averaged within the bin to determine the average daily event rate. Clairon Jr.~did not measure air showers in the first three months of 2014 because the detector was not yet deployed.}
+    \caption[Event rate of the prototype layered detectors.]{The event rate of air showers detected by the prototype layered water-Cherenkov detectors deployed at the Pierre Auger Observatory. The event rate is shown from early 2014 until early 2023 when the electronics of the detectors were upgraded. The data are binned in three-month periods and averaged within the bin to determine the average daily event rate. Clairon Jr.~did not measure air showers in the first three months of 2014 because the detector was not yet deployed.}
     \label{fig:eventtrate}
 \end{figure}
 
@@ -75,9 +75,9 @@ The zenith dependence of $a$ and $b$ for inclined showers should be studied in f
 
 \Cref{eq:matrix} can be rearranged to separate the electromagnetic and muonic signals on a per-event basis if the 2$\times$2 matrix composed of $a$ and $b$ is invertible.
 The determination of these separate signal contributions requires knowledge of the calibrated PMT signals in the top and bottom layers of the detector.
-In general, PMT calibration is performed by converting the measured PMT signal in ADC counts to VEM, as described for the water-Cherenkov detectors of the Pierre Auger Observatory in~\Cref{chap:auger}in~\Cref{chap:auger}.
-For the standard Auger water-Cherenkov detectors, this is done by analyzing the charge histogram of the PMT to calibrate, which is a combination of several particle distributions such as low-energy shower electromagnetic particles, low-energy omnidirectional muons, corner-clipping muons, and Michel electrons (electrons from muons decaying within the water volume of the detector).
-The resulting charge histogram appears as a distribution with two peaks, one at lower charge from the exponentially decaying spectrum of electromagnetic particles convolved with a threshold trigger, and the one at higher charge from through-going vertical and central atmospheric muons.
+In general, PMT calibration is performed by converting the measured PMT signal in ADC counts to VEM, as described for the water-Cherenkov detectors of the Pierre Auger Observatory in~\Cref{chap:auger}.
+Calibrating the PMTs of the standard Auger water-Cherenkov detectors is done by analyzing the charge histograms of the PMTs, which are a combination of several particle distributions such as low-energy shower electromagnetic particles, low-energy omnidirectional muons, corner-clipping muons, and Michel electrons (electrons from muons decaying within the water volume of the detector).
+The resulting charge histogram for a single PMT appears as a distribution with two peaks, one at lower charge from the exponentially decaying spectrum of electromagnetic particles convolved with a threshold trigger, and one at higher charge values from through-going vertical and central atmospheric muons.
 The latter peak, the ``muon peak'', determines the calibration constant for the conversion of ADC counts to VEM.
 The layered water-Cherenkov detectors follow the same VEM calibration method as the standard water-Cherenkov detectors; however, the calibration must be performed separately for the top and bottom layers as the charge histograms will differ between the two water volumes.
 
@@ -99,7 +99,7 @@ In this example, the muon peak dominates over the peak of the electromagnetic pa
 A Gaussian fit is performed over the range of $\pm$40 charge bins around the histogram bin with the maximum amplitude to determine the muon peak location.
 Additionally, the first 50 charge bins are excluded from the determination of the histogram bin with the maximum amplitude to mitigate cases where the electromagnetic peak still dominates over the muon peak. 
 The fit results of~\Cref{fig:qhist_bottom} are included on the plot.
-The location of the muon peak from the Gaussian fit is used as the calibration constant for the bottom PMT.
+The location of the muon peak as determined by the Gaussian fit is used as the calibration constant for the bottom PMT.
 For Auger water-Cherenkov detectors, this constant is converted to VEM using measurements of vertical muons from an RPC hodoscope~\cite{auger_jinst2020_hodoscope}.
 Direct measurements for this conversion are not available for the layered detectors.
 Therefore, all calibrated PMT signals for the layered detectors will be reported in terms of the calibration constant.
@@ -107,42 +107,44 @@ The conversion from ADC counts to VEM after determining the muon peak location i
 
 The charge histograms are built using traces measured by the \texttt{muon\_buffer} of the local station.
 The buffer records background measurements for \qty{60}{\second} and stores the calibration histograms inside the local station memory before transferring the histograms with the measured event.
-A Gaussian fit is performed to the muon peaks of each calibration histogram for the prototype station bottom PMTs to calibrate the bottom PMTs.
+A Gaussian fit is performed to the muon peaks of each bottom PMT calibration histogram for the prototype stations to calibrate these bottom-layer PMTs.
 \Cref{fig:time_evolution} shows a violin plot of the resulting calibration constants for the two prototype stations.
 Calibration data are binned in one month time periods and the average calibration constant within the month is plotted.
 Stable calibration of Clairon Jr.~was achieved several months after deployment.
-The calibration constant of Guapa Guerrera decreases constantly over the first several years of data taking until 2021 when an electronics issue in the detector was fixed.
+The calibration constant of Guapa Guerrera decreases steadily over the first several years of data taking until 2021 when an electronics issue in the detector was fixed.
 Afterwards, Guapa Guerrera exhibits a stable calibration of the bottom PMT.
-Also visible are the seasonal modulations of the calibration constants for the bottom PMTs.
+Also visible is the seasonal modulation of the bottom-layer PMT calibration constants.
 The calibration constant follows an anti-correlation with temperature (the calibration constant increases while temperature decreases and vice-versa).
-As the temperature of the environment decreases the PMT gain also slightly reduces, resulting in less photoelectrons measured at the PMT anode compared ot the same signal measured in a warmer environment.
+As the temperature of the environment decreases, the PMT gain also slightly reduces.
+This results in less photoelectrons measured at the PMT anode in a colder environment compared to if the same Cherenkov-light signal inside the detector volume is measured in a warmer environment.
 The calibration constant therefore increases slightly as temperature decreases to offset this effect and maintain a consistent conversion of ADC counts to VEM.
 
 \begin{figure}
     \centering
     \includegraphics[trim={0cm 0cm 0cm 0cm},clip,width=1.0\textwidth]{appendix/A/CalibrationConstant_BottomPMTs.pdf}
-    \caption[Bottom PMT calibration constants over nine years.]{Violin plot showing the time evolution of the bottom layer PMT calibration constants for both prototype layered water-Cherenkov detectors deployed at the Pierre Auger Observatory. Nine years of calibration data are presented, with data binned in one-month time periods. The calibration constant is determined using a Gaussian fit to the muon peak of the charge histogram, as described in the text for the example bottom layer PMT charge histogram.}
+    \caption[Bottom PMT calibration constants over nine years.]{Violin plot showing the time evolution of the bottom-layer PMT calibration constants for both prototype layered water-Cherenkov detectors deployed at the Pierre Auger Observatory. Nine years of calibration data are presented, with data binned in one-month time periods. The calibration constant is determined by a Gaussian fit to the muon peak of the charge histogram, as described in the text.}
     \label{fig:time_evolution}
 \end{figure}
 
 \subsection{Top PMT Calibration}\label{ssec:top_pmt}
 
-Calibration of the PMTs in the top layer proves to be much more difficult.
+Calibration of the PMTs in the top layer proves to be more difficult.
 With the standard trigger algorithm, the muon peak in the top layer is less pronounced compared to the bottom layer and is drowned out by the tail of the charge distribution for electromagnetic particles.
-To study this in further detail, \texttt{muon\_buffer} data was recorded and the resulting charge histograms were studied under further scrutiny outside of the ``online'' calibration performed by the local station electronics.
-\Cref{fig:muon_buffer_hists} shows an example charge histogram of two top layer PMTs and the bottom layer PMT of the Clairon Jr.~prototype station.
-The top layer PMTs have no apparent method in their charge histograms to determine the calibration constant from the muon peak.
+To study this in further detail, \texttt{muon\_buffer} data was recorded and the resulting charge histograms were studied under further scrutiny outside of the ``online'' calibration performed by the local-station electronics.
+\Cref{fig:muon_buffer_hists} shows an example charge histogram of two top-layer PMTs and the bottom-layer PMT of the Clairon Jr.~prototype station.
+The top-layer PMTs have no apparent ``muon peak'' in their charge histograms and therefore a Gaussian fit to determine the calibration constant is unfeasible.
 Instead, two methods are proposed to determine this calibration constant.
-The first is a coincidence trigger to select signals measured in both the bottom layer and top layer PMTs, which will significantly reduce the pure electromagnetic signals measured by the top layer PMTs.
+The first is a coincidence trigger to select signals measured in both the bottom-layer and top-layer PMTs, which will significantly reduce the pure electromagnetic signals measured by the top-layer PMTs.
 The usefulness of this coincidence trigger to select muonic signals was proven in a simulation study~\cite{billoir_icrc2025_layeredwcd}, yet is still to be implemented and studied in data with the prototype detectors.
 The second proposed method is to use the charge distribution of Michel electrons as a ``standard candle'' in the calibration.
 The ratio of the Michel electron and VEM charge peak locations is related to the height of the water volume, which is well defined in both the top and bottom layers.
-Hence, the location of the VEM charge peak in the top layer can be derived using the location of the Michel electron charge peak and the ratio of the peak locations to the water volume height can be experimentally validated with the bottom layer PMT.   
+Hence, the location of the VEM charge peak in the top layer can be derived using the location of the Michel electron charge peak and the measured height of the water volume.
+This can be experimentally validated with the bottom-layer PMT before the application to the top-layer PMT as a calibration method.   
 
 \begin{figure}
     \centering
     \includegraphics[trim={0cm 0cm 0cm 0cm},clip,width=1.0\textwidth]{appendix/A/ChargeHist_WCDPMTs_BaselineFirst10Bins_Single1000Buff_BaselineSub.pdf}
-    \caption[Charge histograms of the top and bottom layer PMTs.]{Charge histograms of two top layer PMTs and the bottom layer PMT of prototype layered detector named Clairon Jr. The charge histograms were compiled offline using calibration data measured by the \texttt{muon\_buffer}. The baseline was calculated on a per-trace basis of the muon buffers as the average of the first 10 bins (out of 69 bins) in the buffer. Nominally, the triggered signal in the buffer is shifted to occur at bin 20. The muon peak is not apparent in the two top layer PMTs, yet is apparent in the bottom layer PMT.}
+    \caption[Charge histograms of the top and bottom-layer PMTs.]{Charge histograms of two top-layer PMTs and the bottom-layer PMT of the prototype layered detector named Clairon Jr. The charge histograms were compiled offline using calibration data measured by the \texttt{muon\_buffer}. The baseline was calculated on a per-trace basis of the muon buffers as the average of the first 10 bins (out of 69 bins) in the buffer. Nominally, the triggered signal in the buffer software is shifted to occur at bin 20. The muon peak is not apparent in the two top-layer PMTs, yet is visible in the bottom-layer PMT.}
     \label{fig:muon_buffer_hists}
 \end{figure}
 
